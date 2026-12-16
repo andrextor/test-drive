@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/lexend';
 import '../styles/global.css';
+import { examFigures } from '../components/examFigures';
 
 interface Question {
   /** Fixed question number in the school's question bank, shown before the question text. */
@@ -111,7 +112,10 @@ const failed = questions.filter((item) => item.failed);
       <ol class="gap-8 sm:columns-2">
         {
           correct.map((item) => (
-            <li class="mb-3 break-inside-avoid print:mb-1.5">
+            <li class="mb-3 break-inside-avoid flow-root print:mb-1.5">
+              {item.n && examFigures[item.n] && (
+                <span class="float-right ml-2 block w-20 print:w-[18mm]" set:html={examFigures[item.n]} />
+              )}
               <p>
                 <b>{item.n ? `${item.n}.` : '•'}</b> {item.q}
               </p>
@@ -128,8 +132,11 @@ const failed = questions.filter((item) => item.failed);
         <ol class="gap-8 sm:columns-2">
           {
             failed.map((item) => (
-              <li class="mb-4 break-inside-avoid rounded-md border border-stone-300 p-2.5">
-                <p>
+              <li class="mb-4 break-inside-avoid flow-root rounded-md border border-stone-300 p-2.5">
+                {item.n && examFigures[item.n] && (
+                <span class="float-right ml-2 block w-20 print:w-[18mm]" set:html={examFigures[item.n]} />
+              )}
+              <p>
                   <b>{item.n}.</b> {item.q}
                 </p>
                 <p class="text-red-700">✗ Marqué: {item.failed}</p>
