@@ -7,7 +7,7 @@ topic: Preguntas de examen
 
 Las 3 del concurso (clase del 24 de noviembre), con su respuesta.
 
-> 1\. ¿A cuánto equivalen las multas tipo C (C2)? R: **15 SMDLV**, valor **$604.147**. (Art. 131, Ley 769 de 2002)
+> 1\. ¿A cuánto equivalen las multas tipo C (C2)? R: **15 SMDLV**, valor **$604.747** (el valor que aceptó el examen real). (Art. 131, Ley 769 de 2002)
 
 > 2\. El Código Nacional de Tránsito es la… R: **Ley 769 de 2002** (art. 1: ámbito de aplicación).
 
