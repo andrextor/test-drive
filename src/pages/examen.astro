@@ -3,101 +3,86 @@ import '@fontsource-variable/lexend';
 import '../styles/global.css';
 
 interface Question {
+  /** Fixed question number in the school's question bank, shown before the question text. */
+  n?: number;
   q: string;
   a: string;
   /** What I marked, when the answer was wrong. */
   failed?: string;
 }
 
-const groups: { title: string; items: Question[] }[] = [
+const questions: Question[] = [
   {
-    title: 'Señales',
-    items: [
-      {
-        q: '"Dispositivo físico o marca especial… indica cómo transitar"',
-        a: 'Señal de tránsito',
-        failed: 'Señales verticales',
-      },
-      { q: 'Rombo naranja con una máquina', a: 'Transitoria (naranja = obras)', failed: 'Preventiva' },
-      { q: 'Color de las reglamentarias', a: 'Rojas' },
-      { q: 'Color de las transitorias de obra', a: 'Naranja' },
-      { q: 'Verde con ciudades y km', a: 'Informativa' },
-      { q: 'Notifica sitios de interés de la vía', a: 'Informativas' },
-      { q: 'Rectángulo amarillo con X en el cruce', a: 'Prohibido bloquear la intersección' },
-      { q: 'Doble línea amarilla en el centro', a: 'Doble sentido, prohibido adelantar' },
-      { q: 'Brazo izquierdo horizontal', a: 'Girar a la izquierda', failed: 'Girar a la derecha' },
-      { q: 'Brazo izquierdo doblado hacia arriba', a: 'Girar a la derecha', failed: 'Girar a la izquierda' },
-    ],
+    n: 1,
+    q: 'Todo aparato montado sobre ruedas que permite el desplazamiento de personas, animales y cosas…',
+    a: 'Vehículo',
+    failed: 'Medio de transporte',
+  },
+  { n: 2, q: 'Valor de la multa para infracciones tipo C', a: '$604.747' },
+  { n: 4, q: 'Una intersección hace referencia a…', a: 'Cruce de dos o más vías' },
+  {
+    n: 5,
+    q: 'Rectángulo amarillo con una "X" en el centro de la intersección',
+    a: 'Prohibido bloquear la intersección',
   },
   {
-    title: 'Placas',
-    items: [
-      { q: 'Azul "AA·1234"', a: 'Diplomático' },
-      { q: 'Azul y blanca "CLÁSICO"', a: 'Clásicos y antiguos' },
-      { q: 'Verde "R·12345"', a: 'Remolque (?)', failed: 'Militar' },
-    ],
+    n: 6,
+    q: 'Definición: "Dispositivo físico o marca especial… indica la forma correcta como deben transitar"',
+    a: 'Señal de tránsito',
+    failed: 'Señales verticales',
+  },
+  { n: 7, q: 'Su objetivo es notificar los sitios de interés alrededor de una vía', a: 'Señales informativas' },
+  { n: 9, q: 'Distancia para poner la direccional antes de girar (vía residencial)', a: '30 metros' },
+  { n: 11, q: 'El Código Nacional de Tránsito es la ley…', a: '769 de 2002' },
+  { n: 12, q: 'Las marcas señaladas en la llanta (foto)', a: 'Testigos de desgaste' },
+  { n: 14, q: '¿Cuál es esta pieza del carro? (foto con aletas)', a: 'Radiador' },
+  { n: 15, q: '¿A qué sistema corresponde la imagen? (radiador, bomba de agua)', a: 'Sistema de refrigeración' },
+  {
+    n: 18,
+    q: '¿La licencia C3 es para vehículos articulados particulares?',
+    a: 'Falso (C3 es público)',
+    failed: 'Verdadero',
   },
   {
-    title: 'Velocidades y distancias',
-    items: [
-      { q: 'Zona urbana', a: '50 km/h' },
-      { q: 'Zona escolar', a: '30 km/h' },
-      { q: 'Zona residencial', a: '30 km/h' },
-      { q: 'Direccional antes de girar (vía residencial)', a: '30 m' },
-      { q: 'Estacionar cerca de la esquina', a: '5 m de la esquina y 30 cm del sardinel' },
-    ],
+    n: 19,
+    q: 'Señal corporal: carro de espaldas, brazo izquierdo doblado hacia arriba',
+    a: 'Girar a la derecha',
+    failed: 'Girar a la izquierda',
   },
+  { n: 20, q: '¿Qué servicio representa esta placa? (verde, "R·12345")', a: 'Remolque (?)', failed: 'Militar' },
+  { n: 21, q: 'Capacidad de recoger información del entorno a través de los sentidos', a: 'Percepción' },
+  { n: 22, q: '¿A cuántos metros de la esquina puedo estacionar?', a: '5 m de la esquina y 30 cm del sardinel' },
+  { n: 23, q: '¿Esta señal es? (rombo naranja con una máquina)', a: 'Transitoria', failed: 'Preventiva' },
+  { n: 24, q: '¿Qué significa EPP?', a: 'Elemento de Protección Personal' },
+  { n: 25, q: '¿Esta señal es? (verde: Los Palmitos 3, Corozal 11, Sincelejo 22)', a: 'Informativa' },
+  { n: 26, q: 'Límite de velocidad en áreas residenciales', a: '30 km/h' },
+  { n: 28, q: 'Señalización del eje central (doble línea amarilla)', a: 'Doble sentido, prohibido adelantar' },
+  { n: 30, q: 'Velocidad máxima en zonas escolares', a: '30 km/h' },
+  { n: 31, q: 'Profundidad mínima de la llanta, peso bruto de 3,5 t o más', a: '2 mm (?)', failed: '2,5 mm' },
+  { n: 32, q: 'Velocidad máxima en zonas urbanas', a: '50 km/h' },
+  { n: 34, q: '¿Qué servicio representa esta placa? (azul y blanca, "CLÁSICO")', a: 'Clásicos y antiguos' },
+  { n: 36, q: '¿Por dónde no debe cruzar un peatón?', a: 'Intersección' },
+  { n: 37, q: '¿De qué color son las señales transitorias de obras?', a: 'Naranja' },
   {
-    title: 'Licencia',
-    items: [
-      { q: 'Vigencia de la C1', a: '3 años' },
-      {
-        q: '¿La C3 es para articulados particulares?',
-        a: 'Falso: C3 es público (particular = B3)',
-        failed: 'Verdadero',
-      },
-      { q: '¿Cuánto dura la cancelación?', a: '25 años' },
-      { q: 'Saber leer y escribir es requisito', a: 'Verdadero' },
-    ],
+    n: 38,
+    q: 'Señal corporal: carro de lado, brazo izquierdo extendido horizontal',
+    a: 'Girar a la izquierda',
+    failed: 'Girar a la derecha',
   },
-  {
-    title: 'Normas y multas',
-    items: [
-      { q: 'El Código Nacional de Tránsito es la ley…', a: '769 de 2002' },
-      { q: 'Multa tipo C', a: '$604.747' },
-      { q: 'Sanción pecuniaria en UVB', a: 'Multa' },
-      { q: 'NO es infracción', a: 'Usar manos libres al conducir' },
-      { q: '¿Por dónde no debe cruzar un peatón?', a: 'Intersección' },
-      { q: '"Todo aparato montado sobre ruedas…"', a: 'Vehículo', failed: 'Medio de transporte' },
-      { q: 'Intersección es…', a: 'Cruce de dos o más vías' },
-      { q: 'Pregunta no visible en las fotos', a: 'C. Art. 30 (kit de carretera) (?)' },
-    ],
-  },
-  {
-    title: 'Seguridad y conducción',
-    items: [
-      { q: 'Trilogía vial: humano, mecánico y ambiental', a: 'Verdadero' },
-      { q: 'Recoger información con los sentidos', a: 'Percepción' },
-      { q: 'EPP', a: 'Elemento de Protección Personal' },
-      { q: 'NO es seguridad activa', a: 'Cinturón de seguridad (es pasiva)' },
-    ],
-  },
-  {
-    title: 'Mecánica',
-    items: [
-      { q: 'Soporte que sostiene todas las partes', a: 'Chasis' },
-      { q: 'Dibujo: radiador, bomba de agua, termostato', a: 'Sistema de refrigeración' },
-      { q: 'Foto: pieza con aletas', a: 'Radiador' },
-      { q: 'Marcas señaladas en la llanta', a: 'Testigos de desgaste' },
-      { q: 'Labrado mínimo, 3,5 t o más', a: '2 mm (?)', failed: '2,5 mm' },
-    ],
-  },
+  { n: 39, q: 'Vigencia de la licencia C1', a: '3 años' },
+  { n: 41, q: 'No es una infracción de tránsito', a: 'Usar el manos libres al conducir' },
+  { n: 42, q: 'La trilogía vial es el factor humano, mecánico y ambiental', a: 'Verdadero' },
+  { n: 45, q: 'El soporte del carro, el que sostiene todas sus partes', a: 'Chasis' },
+  { n: 46, q: '¿Qué servicio representa esta placa? (azul, "AA·1234")', a: 'Diplomático' },
+  { n: 50, q: 'Sanción pecuniaria entendida en UVB', a: 'Multa' },
+  { n: 51, q: '¿De qué color son las señales reglamentarias?', a: 'Rojas' },
+  { n: 53, q: 'Saber leer y escribir es requisito para la licencia', a: 'Verdadero' },
+  { n: 55, q: 'No pertenece a la seguridad activa del vehículo', a: 'Cinturón de seguridad' },
+  { q: '¿Cuánto dura la cancelación de la licencia de conducir?', a: '25 años' },
+  { q: 'Pregunta no visible en las fotos', a: 'C. Art. 30 (kit de carretera) (?)' },
 ];
 
-const correct = groups
-  .map((group) => ({ ...group, items: group.items.filter((item) => !item.failed) }))
-  .filter((group) => group.items.length > 0);
-const failed = groups.flatMap((group) => group.items.filter((item) => item.failed));
+const failed = questions.filter((item) => item.failed);
 ---
 
 <!doctype html>
@@ -108,9 +93,13 @@ const failed = groups.flatMap((group) => group.items.filter((item) => item.faile
     <title>Hoja de examen - Licencia de conducción</title>
   </head>
   <body class="bg-white font-sans text-stone-800 antialiased">
-    <main class="mx-auto max-w-5xl px-4 py-6 text-sm print:p-0 print:text-[8.5pt]">
-      <header class="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-stone-300 pb-2">
-        <h1 class="text-xl font-semibold text-stone-900 print:text-base">Examen teórico: preguntas y respuestas</h1>
+    <main class="mx-auto max-w-5xl px-4 py-6 text-sm print:p-0 print:text-[8pt]">
+      <header class="mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-stone-300 pb-2">
+        <h1 class="text-xl font-semibold text-stone-900 print:text-base">Examen teórico: respuestas por número</h1>
+        <p class="text-stone-500">
+          Busca el <b>número</b> de la pregunta · <span class="font-semibold text-red-700">✗</span> = la fallé (aquí ya va
+          la correcta) · (?) = confirmar
+        </p>
         <div class="flex gap-2 print:hidden">
           <a href="/" class="rounded-lg border border-stone-300 px-3 py-1.5 hover:bg-stone-100">← Apuntes</a>
           <button type="button" onclick="print()" class="rounded-lg bg-amber-500 px-3 py-1.5 font-semibold hover:bg-amber-400">
@@ -119,46 +108,51 @@ const failed = groups.flatMap((group) => group.items.filter((item) => item.faile
         </div>
       </header>
 
-      <h2 class="mb-2 font-semibold text-emerald-700">Las que acerté ({correct.reduce((total, group) => total + group.items.length, 0)})</h2>
-      <div class="gap-6 sm:columns-2 print:gap-5">
+      <ol class="gap-6 sm:columns-2 print:gap-5">
         {
-          correct.map((group) => (
-            <section class="mb-4 break-inside-avoid print:mb-2.5">
-              <h3 class="mb-1 font-semibold tracking-wide text-amber-700 uppercase">{group.title}</h3>
-              <table class="w-full border-collapse">
-                <tbody>
-                  {group.items.map((item) => (
-                    <tr class="border-b border-stone-200 align-top">
-                      <td class="py-0.5 pr-2 text-stone-600">{item.q}</td>
-                      <td class="w-[45%] py-0.5 font-semibold text-stone-900">{item.a}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </section>
+          questions.map((item) => (
+            <li
+              class:list={[
+                'flex break-inside-avoid gap-2 border-b border-stone-200 py-1',
+                item.failed && 'bg-red-50',
+              ]}
+            >
+              <span class="w-7 shrink-0 text-right text-base font-bold text-amber-700 tabular-nums print:text-[10pt]">
+                {item.n ?? '–'}
+              </span>
+              <span>
+                <span class="text-stone-600">{item.q}</span>
+                <span class="block font-semibold text-stone-900">
+                  {item.failed && <span class="text-red-700">✗ </span>}→ {item.a}
+                </span>
+              </span>
+            </li>
           ))
         }
-      </div>
+      </ol>
 
-      <section class="mt-4 break-inside-avoid rounded-lg border-2 border-red-300 p-3 print:mt-2 print:p-2">
+      <section class="mt-4 break-inside-avoid rounded-lg border-2 border-red-300 p-3 print:mt-3 print:p-2">
         <h2 class="mb-1 font-semibold text-red-700">Las que fallé ({failed.length}): posible respuesta verdadera</h2>
-        <p class="mb-2 text-stone-500">(?) = no es seguro, confirmar con el profesor.</p>
         <table class="w-full border-collapse">
           <thead>
             <tr class="border-b-2 border-stone-300 text-left">
+              <th class="w-8 py-0.5 pr-2 font-semibold">N.º</th>
               <th class="py-0.5 pr-2 font-semibold">Pregunta</th>
               <th class="py-0.5 pr-2 font-semibold text-red-700">Marqué (mal)</th>
               <th class="py-0.5 font-semibold text-emerald-700">Posible verdadera</th>
             </tr>
           </thead>
           <tbody>
-            {failed.map((item) => (
-              <tr class="border-b border-stone-200 align-top">
-                <td class="py-0.5 pr-2 text-stone-600">{item.q}</td>
-                <td class="py-0.5 pr-2 text-red-700 line-through">{item.failed}</td>
-                <td class="py-0.5 font-semibold text-stone-900">{item.a}</td>
-              </tr>
-            ))}
+            {
+              failed.map((item) => (
+                <tr class="border-b border-stone-200 align-top">
+                  <td class="py-0.5 pr-2 font-bold text-amber-700">{item.n}</td>
+                  <td class="py-0.5 pr-2 text-stone-600">{item.q}</td>
+                  <td class="py-0.5 pr-2 text-red-700 line-through">{item.failed}</td>
+                  <td class="py-0.5 font-semibold text-stone-900">{item.a}</td>
+                </tr>
+              ))
+            }
           </tbody>
         </table>
       </section>
