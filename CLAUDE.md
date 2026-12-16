@@ -22,7 +22,7 @@ Study notes for the theory classes of a driving licence course. The owner pastes
 
 ## Technical rules
 
-- Astro (static output) + pnpm, deployed on Vercel. Single page `src/pages/index.astro`; lessons are a content collection (`src/content.config.ts`).
+- Astro (static output) + pnpm, deployed on Vercel. Main page `src/pages/index.astro` plus `src/pages/examen.astro` (one printable sheet with the real exam questions, data inline); lessons are a content collection (`src/content.config.ts`).
 - Tailwind CSS v4 (+ typography plugin for the Markdown) and Lexend font. Avoid adding other dependencies.
 - The only client JS is the search (CSS Custom Highlight API), closing the mobile menu (native `popover`) and the print button (`print()`).
 - Print/PDF: print-only cover and index (the same `Toc` as the menu) at the top of `index.astro`; `@media print` in `global.css` (dark mode is screen-only, each topic and class starts a new page, tables and callouts never split).
