@@ -15,6 +15,12 @@ Banco de preguntas del examen teórico del CEA, sacado de las fotos de la revisi
 
 ### Las que fallé, con la respuesta correcta
 
+<div class="tip">
+
+**Señales con el brazo izquierdo:** horizontal = **izquierda**; doblado hacia arriba = **derecha**; doblado hacia abajo = **detenerse o reducir velocidad**.
+
+</div>
+
 | Pregunta | Marqué (mal) | Correcta |
 | --- | --- | --- |
 | "Todo aparato montado sobre ruedas que permite el desplazamiento de personas, animales y cosas de manera terrestre…" | Medio de transporte | **Vehículo** (definición del art. 2, Ley 769 de 2002). |
@@ -25,12 +31,6 @@ Banco de preguntas del examen teórico del CEA, sacado de las fotos de la revisi
 | Señal corporal: brazo izquierdo **doblado hacia arriba** | Girar a la izquierda | **Girar a la derecha**. |
 | ¿Qué servicio representa la placa **verde** "R·12345"? | Militar | (?) No es militar. La "R" se usa en placas de **remolques y semirremolques**; confirmar la opción exacta con el profesor. |
 | Profundidad mínima del labrado en llantas de vehículos con peso bruto **igual o superior a 3,5 toneladas** | 2,5 mm | (?) **2 mm** (los automóviles livianos: 1,6 mm). Confirmar con el profesor. |
-
-<div class="tip">
-
-**Señales con el brazo izquierdo:** horizontal = **izquierda**; doblado hacia arriba = **derecha**; doblado hacia abajo = **detenerse o reducir velocidad**.
-
-</div>
 
 ### Las que acerté
 
